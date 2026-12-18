@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50/30/20 Budget Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Statement Header -->
+    <header class="masthead">
+      <div>
+        <h1>50/30/20 Budget Ledger</h1>
+        <p class="masthead-sub">Auto-balanced Plan vs. actual Estimate worksheet for your whole income salary.</p>
+      </div>
+      <div class="masthead-meta">
+        Currency: PHP (&#8369;)<br />
+        Rule: 50% / 30% / 20%
+      </div>
+    </header>
+
+    <!-- Whole Income Salary Input Sheet -->
+    <section class="salary-sheet" aria-label="Whole Income Salary Input">
+      <div class="salary-top">
+        <div class="salary-field-group">
+          <label for="salaryInput" class="field-kicker">Whole Income Salary</label>
+          <div class="salary-input-row">
+            <span class="salary-currency">&#8369;</span>
+            <input type="text" inputmode="decimal" id="salaryInput" class="salary-input tabular" placeholder="0.00"
+              autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="salary-actions">
+          <button type="button" class="btn btn-primary" id="exampleBtn">Try &#8369;30,000 Example</button>
+          <button type="button" class="btn" id="clearBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="allocation-overview">
+        <div class="flat-split-bar" aria-hidden="true">
+          <div class="bar-segment needs"></div>
+          <div class="bar-segment wants"></div>
+          <div class="bar-segment savings"></div>
+        </div>
+
+        <div class="target-readout-grid">
+          <div class="target-readout">
+            <span class="target-label needs">Needs Target &middot; 50%</span>
+            <span class="target-amount tabular" id="targetNeeds">&#8369;0.00</span>
+          </div>
+          <div class="target-readout">
+            <span class="target-label wants">Wants Target &middot; 30%</span>
+            <span class="target-amount tabular" id="targetWants">&#8369;0.00</span>
+          </div>
+          <div class="target-readout">
+            <span class="target-label savings">Savings Target &middot; 20%</span>
+            <span class="target-amount tabular" id="targetSavings">&#8369;0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Separated Ledger Columns -->
+    <main class="ledger-grid" id="ledgerGrid"></main>
+
+    <!-- Bottom Reconciliation Summary -->
+    <section class="reconciliation-bar" aria-label="Reconciliation Summary">
+      <div class="recon-top">
+        <h2 class="recon-title">Reconciliation Summary</h2>
+        <span class="recon-status" id="reconStatus">Enter a salary to begin</span>
+      </div>
+
+      <div class="recon-grid">
+        <div class="recon-cell">
+          <span class="recon-label">Whole Salary</span>
+          <span class="recon-value tabular" id="reconSalary">&#8369;0.00</span>
+        </div>
+        <div class="recon-cell">
+          <span class="recon-label">Total Planned</span>
+          <span class="recon-value tabular" id="reconPlanned">&#8369;0.00</span>
+        </div>
+        <div class="recon-cell">
+          <span class="recon-label">Total Estimated</span>
+          <span class="recon-value tabular" id="reconEstimated">&#8369;0.00</span>
+        </div>
+        <div class="recon-cell">
+          <span class="recon-label" id="reconDiffLabel">Est. vs. Salary</span>
+          <span class="recon-value tabular" id="reconDiff">&#8369;0.00</span>
+        </div>
+      </div>
+
+      <div class="recon-notes" aria-label="Reconciliation Summary Definitions">
+        <p><strong>Whole Salary:</strong> Your total monthly income entered at the top.</p>
+        <p><strong>Total Planned:</strong> Sum of all auto-balanced <em>Plan</em> amounts across Needs, Wants, and
+          Savings.</p>
+        <p><strong>Total Estimated:</strong> Sum of your actual <em>Estimate</em> entries (starts at &#8369;1,100 for
+          Google Gemini).</p>
+        <p><strong>Est. Over / Remaining:</strong> Difference between Whole Salary and Total Estimated. Shows <em>Over
+            Salary</em> in red if estimates exceed income, or <em>Remaining</em> if within budget.</p>
+      </div>
+    </section>
+
+    <footer class="statement-footer">
+      <span>Edit any <strong>Plan</strong> field to pin it and evenly split the remainder. Use <strong>Estimate</strong>
+        to check actual costs against the target.</span>
+      <span>PHP (&#8369;) &middot; 50/30/20 Budget Ledger</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>

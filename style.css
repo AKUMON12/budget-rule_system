@@ -1,0 +1,853 @@
+/* ==========================================================================
+       1. SWISS EDITORIAL / BANK-STATEMENT DESIGN TOKENS
+       Sharp corners, flat surfaces, 1px hairline rules, clear font hierarchy.
+       ========================================================================== */
+:root {
+    /* Surfaces & Rules */
+    --bg-paper: #F5F4F0;
+    --surface-sheet: #FFFFFF;
+    --surface-tint: #FAF9F6;
+    --rule-hairline: #D6D2CA;
+    --rule-strong: #1C1B19;
+
+    /* Typographic Color Hierarchy (High to Low Emphasis) */
+    --ink-primary: #141311;
+    /* Tier 1: Headings, main numbers, category names, Estimates */
+    --ink-secondary: #4A463E;
+    /* Tier 2: Plan values, subtitles, active helper controls */
+    --ink-muted: #6E6A61;
+    /* Tier 3: Uppercase labels, subheaders, notes, currency signs */
+    --ink-placeholder: #B8B3A8;
+    /* Tier 4: Empty input placeholders */
+
+    /* Semantic Category Accents (text labels, tags & 2px flat bars) */
+    --needs-accent: #1B4B36;
+    /* Forest Green */
+    --wants-accent: #8F3D22;
+    /* Terracotta */
+    --savings-accent: #224161;
+    /* Slate Blue */
+    --over-accent: #9B1C1C;
+    /* Muted Crimson */
+
+    /* Typography */
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ==========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+       3. MASTHEAD / STATEMENT HEADER
+       ========================================================================== */
+.masthead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--rule-strong);
+    margin-bottom: 2rem;
+}
+
+.masthead h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.2vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink-primary);
+}
+
+.masthead-sub {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    margin-top: 0.3rem;
+}
+
+.masthead-meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-align: right;
+}
+
+/* ==========================================================================
+       4. WHOLE INCOME SALARY PANEL
+       ========================================================================== */
+.salary-sheet {
+    background-color: var(--surface-sheet);
+    border: 1px solid var(--rule-hairline);
+    border-radius: 0;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+}
+
+.salary-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule-hairline);
+}
+
+.salary-field-group {
+    flex: 1 1 320px;
+}
+
+.field-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+}
+
+.salary-input-row {
+    display: flex;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 0.25rem;
+    max-width: 420px;
+}
+
+.salary-currency {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-right: 0.45rem;
+    user-select: none;
+}
+
+.salary-input {
+    width: 100%;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 2.65rem);
+    font-weight: 500;
+    color: var(--ink-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+}
+
+.salary-input::placeholder {
+    color: var(--ink-placeholder);
+}
+
+.salary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.btn {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.6rem 1rem;
+    border-radius: 0;
+    border: 1px solid var(--rule-hairline);
+    background: var(--surface-sheet);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.btn:hover {
+    background: var(--surface-tint);
+    border-color: var(--rule-strong);
+    color: var(--ink-primary);
+}
+
+.btn-primary {
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border-color: var(--ink-primary);
+}
+
+.btn-primary:hover {
+    background: #2F2D29;
+    border-color: #2F2D29;
+    color: #FFFFFF;
+}
+
+/* Flat Horizontal 50/30/20 Allocation Bar */
+.allocation-overview {
+    padding-top: 1.25rem;
+}
+
+.flat-split-bar {
+    display: flex;
+    width: 100%;
+    height: 6px;
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--bg-paper);
+    margin-bottom: 1rem;
+}
+
+.bar-segment {
+    height: 100%;
+}
+
+.bar-segment.needs {
+    width: 50%;
+    background: var(--needs-accent);
+}
+
+.bar-segment.wants {
+    width: 30%;
+    background: var(--wants-accent);
+}
+
+.bar-segment.savings {
+    width: 20%;
+    background: var(--savings-accent);
+}
+
+.target-readout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.target-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.target-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.target-label.needs {
+    color: var(--needs-accent);
+}
+
+.target-label.wants {
+    color: var(--wants-accent);
+}
+
+.target-label.savings {
+    color: var(--savings-accent);
+}
+
+.target-amount {
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+/* ==========================================================================
+       5. THREE-COLUMN LEDGER GRID (Separated Standalone Panels)
+       ========================================================================== */
+.ledger-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 2rem;
+}
+
+.ledger-column {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface-sheet);
+    border: 1px solid var(--rule-hairline);
+    border-radius: 0;
+}
+
+/* Flat Column Header — NO colored top border bar */
+.col-header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--rule-strong);
+    background-color: var(--surface-tint);
+}
+
+.col-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.col-title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+}
+
+.col-share {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+}
+
+.ledger-column[data-bucket="needs"] .col-share {
+    color: var(--needs-accent);
+}
+
+.ledger-column[data-bucket="wants"] .col-share {
+    color: var(--wants-accent);
+}
+
+.ledger-column[data-bucket="savings"] .col-share {
+    color: var(--savings-accent);
+}
+
+/* Target vs Est. Total vs Remaining mini ledger */
+.col-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.metric-cell.right {
+    text-align: right;
+}
+
+.metric-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+}
+
+.metric-val {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+/* De-emphasize the Target reference slightly so Est. Total & Remaining stand out */
+.metric-cell:first-child .metric-val {
+    color: var(--ink-secondary);
+    font-weight: 500;
+}
+
+.metric-val.is-over {
+    color: var(--over-accent);
+}
+
+.metric-val.is-exact {
+    color: var(--needs-accent);
+}
+
+/* Thin 2px Flat Progress Bar (tracks Estimate vs Target) */
+.col-progress-track {
+    width: 100%;
+    height: 2px;
+    background-color: var(--rule-hairline);
+    margin-bottom: 0.65rem;
+}
+
+.col-progress-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.ledger-column[data-bucket="needs"] .col-progress-fill {
+    background: var(--needs-accent);
+}
+
+.ledger-column[data-bucket="wants"] .col-progress-fill {
+    background: var(--wants-accent);
+}
+
+.ledger-column[data-bucket="savings"] .col-progress-fill {
+    background: var(--savings-accent);
+}
+
+.col-progress-fill.is-over {
+    background: var(--over-accent) !important;
+}
+
+.col-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+}
+
+.text-action {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.text-action:hover {
+    color: var(--ink-primary);
+}
+
+/* Sub-column labels: Category | Plan | Estimate */
+.col-subhead {
+    display: grid;
+    grid-template-columns: 1fr 94px 94px;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    border-bottom: 1px solid var(--rule-hairline);
+    background-color: #FCFBF9;
+    font-size: 0.64rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.col-subhead span:nth-child(2) {
+    text-align: right;
+    color: var(--ink-secondary);
+}
+
+.col-subhead span:nth-child(3) {
+    text-align: right;
+    color: var(--ink-primary);
+}
+
+/* Ledger Input Rows */
+.col-rows {
+    padding: 0 1.25rem;
+    flex: 1;
+}
+
+.ledger-row {
+    display: grid;
+    grid-template-columns: 1fr 94px 94px;
+    align-items: start;
+    gap: 0.6rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule-hairline);
+}
+
+.ledger-row:last-child {
+    border-bottom: none;
+}
+
+.row-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-top: 0.15rem;
+}
+
+.row-label-line {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.row-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    cursor: pointer;
+}
+
+.pin-indicator {
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--savings-accent);
+}
+
+.row-note {
+    font-size: 0.69rem;
+    color: var(--ink-muted);
+    margin-top: 0.12rem;
+}
+
+.field-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.row-input-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid var(--rule-hairline);
+    padding-bottom: 0.15rem;
+    transition: border-color 0.12s ease;
+}
+
+.row-input-wrap:focus-within {
+    border-bottom-color: var(--rule-strong);
+}
+
+.row-input-wrap.is-pinned {
+    border-bottom-color: var(--savings-accent);
+}
+
+.row-input-wrap.is-beyond {
+    border-bottom-color: var(--over-accent);
+}
+
+.row-currency {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-right: 0.2rem;
+    user-select: none;
+}
+
+.row-input {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: right;
+    color: var(--ink-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0.15rem 0;
+}
+
+/* Plan values are slightly softer than Estimates so actuals stand out */
+.row-input[data-type="plan"] {
+    color: var(--ink-secondary);
+    font-weight: 400;
+}
+
+.row-input-wrap.is-pinned .row-input[data-type="plan"] {
+    color: var(--ink-primary);
+    font-weight: 500;
+}
+
+.row-input[data-type="estimate"] {
+    color: var(--ink-primary);
+    font-weight: 600;
+}
+
+.row-input::placeholder {
+    color: var(--ink-placeholder);
+    font-weight: 400;
+}
+
+.row-input-wrap.is-beyond .row-input,
+.row-input-wrap.is-beyond .row-currency {
+    color: var(--over-accent);
+    font-weight: 600;
+}
+
+.beyond-msg {
+    font-size: 0.63rem;
+    font-weight: 600;
+    color: var(--over-accent);
+    margin-top: 0.2rem;
+    text-align: right;
+    line-height: 1.1;
+}
+
+/* ==========================================================================
+       6. BOTTOM RECONCILIATION BAR (Hierarchical Metrics)
+       Order of emphasis: Est. Remaining (hero) > Whole Salary > Total Estimated > Total Planned
+       ========================================================================== */
+.reconciliation-bar {
+    background-color: var(--surface-sheet);
+    border: 1px solid var(--rule-hairline);
+    border-top: 2px solid var(--rule-strong);
+    padding: 1.5rem 1.75rem;
+}
+
+.recon-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule-hairline);
+    margin-bottom: 1.25rem;
+}
+
+.recon-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+}
+
+.recon-status {
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.recon-status.is-balanced {
+    color: var(--needs-accent);
+}
+
+.recon-status.is-over {
+    color: var(--over-accent);
+}
+
+.recon-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr 1fr 1.35fr;
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.recon-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.recon-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.recon-value {
+    font-family: var(--font-serif);
+    line-height: 1.1;
+    color: var(--ink-primary);
+}
+
+/* Tier 2: Whole Salary (Primary Anchor) */
+.recon-cell:nth-child(1) .recon-value {
+    font-size: clamp(1.25rem, 1.8vw, 1.45rem);
+    font-weight: 500;
+    color: var(--ink-primary);
+}
+
+/* Tier 4: Total Planned (Lowest Emphasis — Background Reference) */
+.recon-cell:nth-child(2) .recon-value {
+    font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+    font-weight: 400;
+    color: var(--ink-muted);
+}
+
+/* Tier 3: Total Estimated (Active Comparison) */
+.recon-cell:nth-child(3) .recon-value {
+    font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+    font-weight: 500;
+    color: var(--ink-secondary);
+}
+
+/* Tier 1: Est. Remaining / Over (Hero Metric — Noticed First) */
+.recon-cell:nth-child(4) {
+    border-left: 1px solid var(--rule-hairline);
+    padding-left: 1.5rem;
+}
+
+.recon-cell:nth-child(4) .recon-label {
+    color: var(--ink-primary);
+    font-size: 0.72rem;
+}
+
+.recon-cell:nth-child(4) .recon-value {
+    font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+    font-weight: 600;
+    color: var(--needs-accent);
+    /* Forest green when within/under salary */
+}
+
+.recon-value.is-over,
+.recon-cell:nth-child(4) .recon-value.is-over {
+    color: var(--over-accent);
+}
+
+.recon-value.is-balanced,
+.recon-cell:nth-child(4) .recon-value.is-balanced {
+    color: var(--needs-accent);
+}
+
+/* Mobile cleanup for the left divider */
+@media (max-width: 1080px) {
+    .recon-cell:nth-child(4) {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--rule-hairline);
+        padding-top: 0.9rem;
+    }
+}
+
+
+/* Match the exact column proportions of .recon-grid so every note sits directly under its metric */
+.recon-notes {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr 1fr 1.35fr;
+    gap: 1.5rem;
+    margin-top: 1.15rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule-hairline);
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+}
+
+/* Align the 4th note with the left padding of the 4th metric cell */
+.recon-notes p:nth-child(4) {
+    padding-left: 1.5rem;
+}
+
+.recon-notes strong {
+    color: var(--ink-secondary);
+    font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+    .recon-notes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem 1.25rem;
+    }
+
+    .recon-notes p:nth-child(4) {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .recon-notes {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+}
+
+/* Footer */
+.statement-footer {
+    margin-top: 1.5rem;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.statement-footer strong {
+    color: var(--ink-secondary);
+    font-weight: 600;
+}
+
+/* Minimal Toast Notice */
+.toast {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.6rem 0.95rem;
+    border-radius: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+/* ==========================================================================
+       7. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+@media (max-width: 1080px) {
+    .ledger-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .recon-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 1.5rem 0.75rem 3rem;
+    }
+
+    .salary-sheet,
+    .reconciliation-bar {
+        padding: 1.25rem;
+    }
+
+    .target-readout-grid,
+    .recon-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .col-subhead,
+    .ledger-row {
+        grid-template-columns: 1fr 84px 84px;
+        gap: 0.45rem;
+    }
+
+    .masthead-meta {
+        text-align: left;
+    }
+}
